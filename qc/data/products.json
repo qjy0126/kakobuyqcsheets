@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "products": [
+    {
+      "id": "aj4-sail-ow",
+      "title": {
+        "en": "Off-White x Air Jordan 4 \"Sail\"",
+        "zh": "Off-White x Air Jordan 4 \"Sail\""
+      },
+      "price": 128.0,
+      "currency": "USD",
+      "sourceUrl": "https://weidian.com/item.html?itemID=7772839504",
+      "cover": "media/aj4-sail-ow/qc-01.jpg",
+      "images": [
+        "media/aj4-sail-ow/qc-01.jpg",
+        "media/aj4-sail-ow/qc-02.jpg",
+        "media/aj4-sail-ow/qc-03.jpg",
+        "media/aj4-sail-ow/qc-04.jpg",
+        "media/aj4-sail-ow/qc-05.jpg",
+        "media/aj4-sail-ow/qc-06.jpg",
+        "media/aj4-sail-ow/qc-07.jpg",
+        "media/aj4-sail-ow/qc-08.jpg",
+        "media/aj4-sail-ow/qc-09.jpg",
+        "media/aj4-sail-ow/qc-10.jpg",
+        "media/aj4-sail-ow/qc-11.jpg"
+      ],
+      "video": "media/aj4-sail-ow/qc-video.mp4",
+      "createdAt": "2026-12-03T00:00:00Z",
+      "buyUrl": "https://www.kakobuy.com/item/details?url=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D7772839504&affcode=9v88f"
+    }
+  ],
+  "affcode": "9v88f"
+}
