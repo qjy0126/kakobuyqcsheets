@@ -26,6 +26,9 @@
     return `$${n.toFixed(2)}`;
   };
 
+  // Relative to page / <base href> so /qc/ and root both work.
+  const assetUrl = (path) => String(path || "").replace(/^\/+/, "");
+
   function applyStaticCopy() {
     $$("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
@@ -70,7 +73,7 @@
             ${hasVideo ? `<span class="badge video">${t("video")}</span>` : ""}
           </div>
           <div class="card-media">
-            <img src="/${cover}" alt="${escapeHtml(titleOf(p))}" loading="lazy" />
+            <img src="${assetUrl(cover)}" alt="${escapeHtml(titleOf(p))}" loading="lazy" />
           </div>
           <div class="card-body">
             <h3>${escapeHtml(titleOf(p))}</h3>
@@ -139,7 +142,7 @@
     if (state.mode === "video" && p.video) {
       img.classList.add("hidden");
       video.classList.remove("hidden");
-      video.src = `${p.video}`;
+      video.src = assetUrl(p.video);
       nav.classList.add("hidden");
       thumbs.innerHTML = "";
     } else {
@@ -148,13 +151,13 @@
       img.classList.remove("hidden");
       const images = p.images || [];
       const src = images[state.photoIndex] || p.cover || "";
-      img.src = src ? `${src}` : "";
+      img.src = src ? assetUrl(src) : "";
       nav.classList.toggle("hidden", images.length < 2);
       thumbs.innerHTML = images
         .map(
           (srcPath, i) => `
           <button type="button" data-index="${i}" class="${i === state.photoIndex ? "active" : ""}">
-            <img src="/${srcPath}" alt="" loading="lazy" />
+            <img src="${assetUrl(srcPath)}" alt="" loading="lazy" />
           </button>`
         )
         .join("");
@@ -173,13 +176,13 @@
   async function loadProducts() {
     let data = null;
     try {
-      const res = await fetch("api/products");
+      const res = await fetch("./api/products");
       if (res.ok) data = await res.json();
     } catch (_) {
       /* static hosting has no API */
     }
     if (!data || !data.ok) {
-      const res = await fetch("data/products.json");
+      const res = await fetch("./data/products.json");
       data = await res.json();
     }
     state.products = data.products || [];
