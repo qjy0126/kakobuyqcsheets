@@ -1,5 +1,7 @@
 {
   "ok": true,
+  "affcode": "ebf5u",
+  "inviteUrl": "https://ikako.vip/r/ebf5u",
   "products": [
     {
       "id": "aj4-sail-ow",
@@ -26,8 +28,7 @@
       ],
       "video": "media/aj4-sail-ow/qc-video.mp4",
       "createdAt": "2026-12-03T00:00:00Z",
-      "buyUrl": "https://www.kakobuy.com/item/details?url=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D7772839504&affcode=9v88f"
+      "buyUrl": "https://item2.kakobuy.com/item/details?url=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D7772839504&affcode=ebf5u"
     }
-  ],
-  "affcode": "9v88f"
+  ]
 }
