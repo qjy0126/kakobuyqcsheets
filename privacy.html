@@ -24,9 +24,13 @@
     <p>When you tap Buy on Kakobuy, you leave this site. Payment, warehouse, and shipping data are handled by Kakobuy under their own terms.</p>
     <p style="margin-top:28px"><a class="btn btn-ghost" href="/">Back home</a></p>
   </main>
-  <script src="/js/data.js?v=14"></script>
-  <script src="/js/catalog.js?v=7"></script>
-  <script src="/js/ui.js?v=14"></script>
-  <script src="/js/pages.js?v=14"></script>
+  <script>
+    (function () {
+      var root = window.__KF_ROOT__ || "";
+      ["data.js?v=16", "catalog.js?v=7", "ui.js?v=16", "pages.js?v=16"].forEach(function (file) {
+        document.write('<script src="' + root + "/js/" + file + '"><\/script>');
+      });
+    })();
+  </script>
 </body>
 </html>

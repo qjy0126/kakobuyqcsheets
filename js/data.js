@@ -1,7 +1,33 @@
 window.KF = window.KF || {};
+
+/* Live Server under /kakobuyqcsheets/… needs a prefix; production domain root stays "". */
+KF.root = (() => {
+  if (typeof window.__KF_ROOT__ === "string") return window.__KF_ROOT__;
+  const fromPath = (location.pathname.match(/^(.*?\/kakobuyqcsheets)(?=\/|$)/i) || [])[1];
+  if (fromPath) return fromPath;
+  const scripts = document.getElementsByTagName("script");
+  for (let i = scripts.length - 1; i >= 0; i -= 1) {
+    const src = scripts[i].getAttribute("src") || "";
+    if (!/js\/(?:data|analytics)\.js/i.test(src)) continue;
+    try {
+      const path = new URL(src, location.href).pathname;
+      return path.replace(/\/js\/[^/]+$/i, "") || "";
+    } catch (_) { /* ignore */ }
+  }
+  return "";
+})();
+window.__KF_ROOT__ = KF.root;
+
+KF.href = (path) => {
+  const s = String(path || "");
+  if (!s || /^https?:\/\//i.test(s) || s.startsWith("#") || s.startsWith("mailto:")) return s;
+  const clean = s.startsWith("/") ? s : `/${s.replace(/^\.\//, "")}`;
+  return `${KF.root}${clean}`;
+};
+
 if (!document.querySelector('script[src*="js/analytics.js"]')) {
   const analytics = document.createElement("script");
-  analytics.src = "/js/analytics.js";
+  analytics.src = KF.href("/js/analytics.js");
   document.head.appendChild(analytics);
 }
 
@@ -20,8 +46,8 @@ KF.site = {
 
 KF.asset = (path) => {
   const s = String(path || "");
-  if (!s || /^https?:\/\//i.test(s) || s.startsWith("/")) return s;
-  return "/" + s.replace(/^\.\//, "");
+  if (!s || /^https?:\/\//i.test(s)) return s;
+  return KF.href(s.startsWith("/") ? s : `/${s.replace(/^\.\//, "")}`);
 };
 
 KF.slugify = (text) => String(text || "")
@@ -37,11 +63,30 @@ KF.itemSlug = (p) => {
   return (base ? base + "-" : "") + id;
 };
 
-KF.itemPath = (p) => "/item/" + KF.itemSlug(p) + "/";
-KF.catPath = (slug) => (slug ? "/" + slug + "/" : "/finds/");
+KF.itemPath = (p) => KF.href("/item/" + KF.itemSlug(p) + "/");
+KF.catPath = (slug) => KF.href(slug ? "/" + slug + "/" : "/finds/");
 KF.brandSlug = (name) => KF.slugify(name);
-KF.brandPath = (name) => "/brands/" + KF.brandSlug(name) + "/";
-KF.findsPath = () => "/finds/";
+KF.brandPath = (name) => KF.href("/brands/" + KF.brandSlug(name) + "/");
+KF.findsPath = () => KF.href("/finds/");
+
+/* Rewrite absolute /img|/item|… URLs when previewed under /kakobuyqcsheets/. */
+(function rewriteAbsPaths() {
+  if (!KF.root) return;
+  const fix = (url) => {
+    const s = String(url || "");
+    if (!s.startsWith("/") || s.startsWith("//") || s.startsWith(KF.root + "/")) return s;
+    return KF.root + s;
+  };
+  const run = () => {
+    document.querySelectorAll('img[src^="/"], a[href^="/"], source[src^="/"]').forEach((el) => {
+      const attr = el.hasAttribute("href") ? "href" : "src";
+      const next = fix(el.getAttribute(attr));
+      if (next) el.setAttribute(attr, next);
+    });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+  else run();
+})();
 
 KF.nav = {
   apparel: [
@@ -129,12 +174,13 @@ KF.applyExtraCategories = () => {
 
 KF.money = (n) => `$${n.toFixed(2)}`;
 KF.invite = {
-  kakobuy: "9v88f",
+  kakobuy: "ebf5u",
   oopbuy: "R28A1X6T7",
   mulebuy: "201207480",
   acbuy: "XQFW6M",
   hipobuy: "Y0WGBFNCB",
 };
+KF.inviteUrl = "https://ikako.vip/r/ebf5u";
 KF.listing = (sourceUrl) => {
   const url = String(sourceUrl || "");
   const weidian = url.match(/itemID=(\d+)/i);
@@ -158,9 +204,9 @@ KF.agentUrl = (agentId, sourceUrl) => {
   const enc = encodeURIComponent(L.url);
   if (agentId === "kakobuy") {
     if (L.channel === "weidian" && L.id) {
-      return `https://www.kakobuy.com/item/details?url=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D${L.id}&affcode=${KF.invite.kakobuy}`;
+      return `https://item2.kakobuy.com/item/details?url=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D${L.id}&affcode=${KF.invite.kakobuy}`;
     }
-    return `https://www.kakobuy.com/item/details?url=${enc}&affcode=${KF.invite.kakobuy}`;
+    return `https://item2.kakobuy.com/item/details?url=${enc}&affcode=${KF.invite.kakobuy}`;
   }
   if (agentId === "oopbuy") {
     return `https://oopbuy.com/goods/details?channel=${L.channel}&id=${L.id}&inviteCode=${KF.invite.oopbuy}`;

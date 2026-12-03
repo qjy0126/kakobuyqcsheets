@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
   <title>Kakobuy Spreadsheet 2026：15,000+ Best Finds with QC Photos</title>
   <meta name="description" content="Kakobuy Spreadsheet 2026：15,000+ Best Finds with QC Photos. Browse Taobao, Weidian, and 1688 finds, then open Kakobuy to check out." />
   <meta name="keywords" content="Kakobuy Spreadsheet, Kakobuy Spreadsheet 2026, QC photos, Kakobuy, Weidian, Taobao, 1688, kakobuyqcsheets, finding spreadsheet, QC finds" />
@@ -37,36 +38,54 @@
     ]}
   ]}
   </script>
-  <link rel="icon" href="/img/favicon.png" type="image/png" />
+  <script>
+    (function () {
+      var m = location.pathname.match(/^(.*?\/kakobuyqcsheets)(?=\/|$)/i);
+      var root = m ? m[1] : "";
+      window.__KF_ROOT__ = root;
+      document.write('<link rel="icon" href="' + root + '/img/favicon.png" type="image/png" />');
+      document.write('<link rel="stylesheet" href="' + root + '/css/style.css?v=18" />');
+      document.write('<script src="' + root + '/js/analytics.js"><\/script>');
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Montserrat:ital,wght@0,700;0,800;1,700;1,800&family=Nunito:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/style.css" />
-  <script src="/js/analytics.js"></script>
 </head>
 <body data-page="home">
   <main>
     <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <span class="eyebrow">2026 · QC photos</span>
-          <h1>Kakobuy <em>Spreadsheet</em> 2026</h1>
-          <p class="hero-sub">15,000+ Best Finds with QC Photos</p>
+      <div class="wrap hero-layout">
+        <div class="hero-copy reveal">
+          <p class="hero-brand">Kakobuy<em>Spreadsheet</em></p>
+          <h1>15,000+ finds with QC photos.</h1>
           <p class="lede">A visual index of Taobao, Weidian, and 1688 finds. Preview QC, then buy on Kakobuy — not in a frozen Google Sheet.</p>
           <div class="hero-actions">
-            <a class="btn btn-solid" href="/finds/">Browse the catalog</a>
+            <a class="btn btn-solid" href="finds/">Browse the catalog</a>
+            <a class="btn btn-ghost" id="home-sheet-cta" href="https://docs.google.com/spreadsheets/d/1ouCVXknU6RYgA1bhcB0g3cPV3yr0a210C4q7IWd1DOc/edit?gid=1593055287#gid=1593055287" target="_blank" rel="noopener">Open Google Sheet</a>
           </div>
+          <div class="hero-links">
+            <a href="guide.html?slug=read-qc">QC photos guide</a>
+            <a href="guide.html?slug=first-order">First order</a>
+            <a href="guides.html">All guides</a>
+          </div>
+          <ul class="hero-stats">
+            <li><strong>15k+</strong> indexed</li>
+            <li><strong>QC</strong> flagged</li>
+            <li><strong>2026</strong> refreshed</li>
+          </ul>
         </div>
-        <aside class="hero-card">
-          <div>
-            <h2>Built for hauls</h2>
-            <p>Independent Kakobuy Spreadsheet for kakobuyqcsheets.com. Preview finds here, then open Kakobuy to check out.</p>
-          </div>
-          <div class="stat-row">
-            <div class="stat"><b>15k+</b><span>indexed finds</span></div>
-            <div class="stat"><b>QC</b><span>flagged before you order</span></div>
-          </div>
-        </aside>
+        <div class="hero-stack reveal delay-1" aria-hidden="true">
+          <figure class="hero-shot hero-shot--main">
+            <img src="img/products/7877233100.webp" alt="" width="640" height="800" decoding="async" />
+          </figure>
+          <figure class="hero-shot hero-shot--a">
+            <img src="img/products/7869212982.webp" alt="" width="320" height="400" loading="eager" decoding="async" />
+          </figure>
+          <figure class="hero-shot hero-shot--b">
+            <img src="img/products/7877278260.webp" alt="" width="280" height="350" loading="lazy" decoding="async" />
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -77,14 +96,77 @@
             <h2>Explore Our Categories</h2>
             <p>Jump into a lane instead of scrolling a 15,000-row dump.</p>
           </div>
-          <a class="btn btn-ghost" href="/finds/">All products</a>
+          <a class="btn btn-ghost" href="finds/">All products</a>
         </div>
         <div class="cat-grid" id="cat-grid"></div>
       </div>
     </section>
 
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head center">
+          <div>
+            <h2>How to use this spreadsheet</h2>
+            <p>Four steps from category to Kakobuy checkout.</p>
+          </div>
+        </div>
+        <ol class="howto-steps">
+          <li>
+            <span class="howto-num">01</span>
+            <h3>Pick a category</h3>
+            <p>Open Shoes, Hoodies, Tees, or another lane instead of scrolling a 15k-row sheet.</p>
+          </li>
+          <li>
+            <span class="howto-num">02</span>
+            <h3>Compare the find</h3>
+            <p>Check product photos, price, and seller notes on the catalog card before you tap through.</p>
+          </li>
+          <li>
+            <span class="howto-num">03</span>
+            <h3>Review QC photos</h3>
+            <p>Rows marked QC include inspection shots — stitching, print, and batch notes while you still can pass.</p>
+          </li>
+          <li>
+            <span class="howto-num">04</span>
+            <h3>Open in Kakobuy</h3>
+            <p>Continue on Kakobuy for the live listing. This site is a directory — checkout stays on the agent.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>QC tools &amp; research</h2>
+            <p>Quick jumps for QC notes, filters, and the classic sheet.</p>
+          </div>
+        </div>
+        <div class="tool-cards">
+          <a class="tool-card" href="guide.html?slug=read-qc">
+            <h3>QC photos guide</h3>
+            <p>How to read warehouse QC before you ship — logos, glue, and sizing.</p>
+            <span class="tool-go">Read guide</span>
+          </a>
+          <a class="tool-card" href="finds/">
+            <h3>Browse finds</h3>
+            <p>Cards with photos, QC flags, and live links — built for phones as much as desktops.</p>
+            <span class="tool-go">Open catalog</span>
+          </a>
+          <a class="tool-card" href="guide.html?slug=filters">
+            <h3>Filter smarter</h3>
+            <p>Category, then QC, then price. Messy titles waste brand searches.</p>
+            <span class="tool-go">See tips</span>
+          </a>
+          <a class="tool-card" href="https://docs.google.com/spreadsheets/d/1ouCVXknU6RYgA1bhcB0g3cPV3yr0a210C4q7IWd1DOc/edit?gid=1593055287#gid=1593055287" target="_blank" rel="noopener" id="home-sheet-tool">
+            <h3>Classic sheet</h3>
+            <p>Prefer rows? The live Google Sheet stays available as a backup dump.</p>
+            <span class="tool-go">Open sheet</span>
+          </a>
+        </div>
+      </div>
+    </section>
 
     <section class="section">
       <div class="wrap">
@@ -126,8 +208,8 @@
     <section class="section">
       <div class="wrap">
         <div class="story-grid">
-          <a class="story-card" href="/finds/">
-            <img src="/img/products/7758836739.webp" alt="Curated finds" />
+          <a class="story-card" href="finds/">
+            <img src="img/products/7758836739.webp" alt="Curated finds" />
             <div class="story-body">
               <h3>15,000+ finds, already sorted</h3>
               <p>Shoes, tees, hoodies, kits, and extras in one grid. Skip dead cells and open a category instead.</p>
@@ -135,7 +217,7 @@
             </div>
           </a>
           <a class="story-card" id="home-sheet-link" href="https://docs.google.com/spreadsheets/d/1ouCVXknU6RYgA1bhcB0g3cPV3yr0a210C4q7IWd1DOc/edit?gid=1593055287#gid=1593055287" target="_blank" rel="noopener">
-            <img src="/img/products/7761975633.webp" alt="Google Sheet" />
+            <img src="img/products/7761975633.webp" alt="Google Sheet" />
             <div class="story-body">
               <h3>Still want the classic sheet?</h3>
               <p>The catalog is faster to browse. The live Google Sheet stays available if you prefer rows.</p>
@@ -183,28 +265,32 @@
 
     <section class="section">
       <div class="wrap">
-        <div class="section-head"><div><h2>Guides</h2></div><a href="/guides.html">All guides</a></div>
+        <div class="section-head"><div><h2>Guides</h2></div><a href="guides.html">All guides</a></div>
         <div class="post-grid" id="post-grid"></div>
       </div>
     </section>
     <noscript>
       <div class="wrap">
-        <p>JavaScript is off. You can still open <a href="/finds/">the catalog</a>, <a href="/guides.html">guides</a>, and <a href="/about.html">about</a>.</p>
+        <p>JavaScript is off. You can still open <a href="finds/">the catalog</a>, <a href="guides.html">guides</a>, and <a href="about.html">about</a>.</p>
         <ul>
-          <li><a href="/shoes/">Shoes</a></li>
-          <li><a href="/t-shirts/">T-Shirts</a></li>
-          <li><a href="/hoodies/">Hoodies</a></li>
-          <li><a href="/jackets/">Jackets</a></li>
-          <li><a href="/pants/">Pants/Shorts</a></li>
-          <li><a href="/jersey/">Jersey</a></li>
-          <li><a href="/accessories/">Accessories</a></li>
+          <li><a href="shoes/">Shoes</a></li>
+          <li><a href="t-shirts/">T-Shirts</a></li>
+          <li><a href="hoodies/">Hoodies</a></li>
+          <li><a href="jackets/">Jackets</a></li>
+          <li><a href="pants/">Pants/Shorts</a></li>
+          <li><a href="jersey/">Jersey</a></li>
+          <li><a href="accessories/">Accessories</a></li>
         </ul>
       </div>
     </noscript>
   </main>
-  <script src="/js/data.js?v=14"></script>
-  <script src="/js/catalog.js?v=7"></script>
-  <script src="/js/ui.js?v=14"></script>
-  <script src="/js/pages.js?v=14"></script>
+  <script>
+    (function () {
+      var root = window.__KF_ROOT__ || "";
+      ["data.js?v=15", "catalog.js?v=7", "ui.js?v=16", "pages.js?v=15"].forEach(function (file) {
+        document.write('<script src="' + root + "/js/" + file + '"><\/script>');
+      });
+    })();
+  </script>
 </body>
 </html>

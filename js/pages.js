@@ -26,8 +26,10 @@
       fill("faq-list", KF.faqs.map((f) => `<details><summary>${f.q}</summary><p>${f.a}</p></details>`).join(""));
     }
     fill("post-grid", KF.posts.map(postCard).join(""));
-    const sheet = $("#home-sheet-link");
-    if (sheet) sheet.href = KF.site.sheetUrl;
+    ["home-sheet-link", "home-sheet-cta", "home-sheet-tool"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.href = KF.site.sheetUrl;
+    });
     const month = KF.site.freshMonth;
     document.querySelectorAll("[data-fresh-month]").forEach((el) => {
       el.textContent = month;

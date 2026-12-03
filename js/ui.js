@@ -10,10 +10,13 @@
 
   function header() {
     return `
+      <div class="site-notice" role="note">
+        <div class="wrap">Independent Kakobuy Spreadsheet — verify each listing on Kakobuy before you order. We do not process payments or ship parcels.</div>
+      </div>
       <header class="site-header">
         <div class="wrap header-row">
           <button class="menu-btn" data-open="nav" aria-label="Menu">☰</button>
-          <a class="brand" href="/">
+          <a class="brand" href="${KF.href("/")}">
             <span class="brand-mark">
               <img src="${KF.asset("img/logo-k.png")}" alt="Kakobuy Spreadsheet" />
             </span>
@@ -23,7 +26,7 @@
             </span>
           </a>
           <nav class="nav">
-            <a href="/" data-nav="home">Home</a>
+            <a href="${KF.href("/")}" data-nav="home">Home</a>
             <a href="${KF.findsPath()}" data-nav="shop">Shop All</a>
             <div class="drop" data-nav="apparel">
               <button class="linkish" type="button" aria-haspopup="true">Apparel</button>
@@ -33,7 +36,7 @@
               <button class="linkish" type="button" aria-haspopup="true">Lifestyle</button>
               <div class="drop-panel">${dropList(KF.nav.lifestyle)}</div>
             </div>
-            <a href="/guides.html" data-nav="guides">Guides</a>
+            <a href="${KF.href("/guides.html")}" data-nav="guides">Guides</a>
           </nav>
           <div class="header-tools">
             <button class="icon-btn search-btn" data-open="search" aria-label="Search">
@@ -47,14 +50,46 @@
       </header>
       <div class="overlay" id="overlay"></div>
       <aside class="mobile-nav" id="mobile-nav">
-        <a href="/" data-nav="home">Home</a>
+        <a href="${KF.href("/")}" data-nav="home">Home</a>
         <a href="${KF.findsPath()}" data-nav="shop">Shop All</a>
         ${[...KF.nav.apparel, ...KF.nav.lifestyle].map((c) => `<a href="${KF.catPath(c.slug)}">${c.label}</a>`).join("")}
-        <a href="/guides.html" data-nav="guides">Guides</a>
+        <a href="${KF.href("/guides.html")}" data-nav="guides">Guides</a>
       </aside>
-      <div class="search-modal" id="search-modal">
-        <input class="search-input" id="global-search" placeholder="Search finds, categories, QC…" />
-        <div class="search-hits" id="search-hits"></div>
+      <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search">
+        <div class="search-modal-backdrop" data-close-search></div>
+        <div class="search-modal-panel">
+          <label class="search-field" for="global-search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+            </svg>
+            <input class="search-input" id="global-search" type="search" placeholder="Search finds, brands, QC…" autocomplete="off" />
+            <button type="button" class="search-esc" data-close-search aria-label="Close search">Esc</button>
+          </label>
+          <div class="search-hits" id="search-hits" hidden></div>
+          <div class="search-idle" id="search-idle">
+            <div class="search-block">
+              <p class="search-label">Popular</p>
+              <div class="search-chips">
+                <a href="${KF.findsPath()}?q=${encodeURIComponent("Jordan 4")}">Jordan 4</a>
+                <a href="${KF.findsPath()}?q=${encodeURIComponent("Nike")}">Nike</a>
+                <a href="${KF.findsPath()}?q=${encodeURIComponent("Chrome Hearts")}">Chrome Hearts</a>
+                <a href="${KF.findsPath()}?q=${encodeURIComponent("Balenciaga")}">Balenciaga</a>
+                <a href="${KF.findsPath()}?q=${encodeURIComponent("Stussy")}">Stussy</a>
+                <a href="${KF.findsPath()}?q=${encodeURIComponent("Arc'teryx")}">Arc'teryx</a>
+                <a href="${KF.findsPath()}?q=${encodeURIComponent("Yeezy")}">Yeezy</a>
+                <a href="${KF.findsPath()}?q=${encodeURIComponent("Moncler")}">Moncler</a>
+              </div>
+            </div>
+            <div class="search-block">
+              <p class="search-label">Categories</p>
+              <div class="search-cats">
+                ${[...KF.nav.apparel, ...KF.nav.lifestyle].slice(0, 8).map((c) => `
+                  <a href="${KF.catPath(c.slug)}"><span class="search-cat-dot" aria-hidden="true"></span>${c.label}</a>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="toast" id="toast"></div>
     `;
@@ -66,7 +101,7 @@
         <div class="wrap">
           <div class="footer-grid">
             <div class="footer-col">
-              <a class="footer-brand" href="/">Kakobuy Spreadsheet</a>
+              <a class="footer-brand" href="${KF.href("/")}">Kakobuy Spreadsheet</a>
               <p>Independent Kakobuy Spreadsheet with QC photos and listing links. We do not process orders or payments. Not officially affiliated with Kakobuy.</p>
             </div>
             <div class="footer-col">
@@ -76,20 +111,20 @@
               <a href="${KF.catPath("t-shirts")}">Kakobuy Tees</a>
               <a href="${KF.catPath("jackets")}">Kakobuy Jackets</a>
               <a href="${KF.findsPath()}">Shop all</a>
-              <a href="/brands/">Brands</a>
+              <a href="${KF.href("/brands/")}">Brands</a>
             </div>
             <div class="footer-col">
               <h3>Guides</h3>
-              <a href="/guides.html">How to shop this catalog</a>
-              <a href="/guide.html?slug=read-qc">QC photos</a>
-              <a href="/guide.html?slug=first-order">First Kakobuy order</a>
-              <a href="/guides.html">All guides</a>
+              <a href="${KF.href("/guides.html")}">How to shop this catalog</a>
+              <a href="${KF.href("/guide.html?slug=read-qc")}">QC photos</a>
+              <a href="${KF.href("/guide.html?slug=first-order")}">First Kakobuy order</a>
+              <a href="${KF.href("/guides.html")}">All guides</a>
             </div>
             <div class="footer-col">
               <h3>Quick Links</h3>
-              <a href="/privacy.html">Privacy Policy</a>
-              <a href="/terms.html">Terms &amp; Disclaimer</a>
-              <a href="/about.html">About</a>
+              <a href="${KF.href("/privacy.html")}">Privacy Policy</a>
+              <a href="${KF.href("/terms.html")}">Terms &amp; Disclaimer</a>
+              <a href="${KF.href("/about.html")}">About</a>
             </div>
           </div>
         </div>
@@ -143,15 +178,25 @@
     $("#overlay").classList.remove("show");
     $("#mobile-nav").classList.remove("show");
     $("#search-modal").classList.remove("show");
+    document.body.classList.remove("search-open");
   }
 
   function openPanel(name) {
     closeAll();
-    $("#overlay").classList.add("show");
-    if (name === "nav") $("#mobile-nav").classList.add("show");
+    if (name === "nav") {
+      $("#overlay").classList.add("show");
+      $("#mobile-nav").classList.add("show");
+    }
     if (name === "search") {
+      document.body.classList.add("search-open");
       $("#search-modal").classList.add("show");
-      $("#global-search").focus();
+      const input = $("#global-search");
+      input.value = "";
+      const hits = $("#search-hits");
+      const idle = $("#search-idle");
+      if (hits) { hits.innerHTML = ""; hits.hidden = true; }
+      if (idle) idle.hidden = false;
+      requestAnimationFrame(() => input.focus());
     }
   }
 
@@ -251,36 +296,46 @@
         .slice(0, 10);
     }
 
+    const idleBox = $("#search-idle");
+
     function renderHits(q) {
       activeHit = -1;
       if (!q) {
         hitsBox.innerHTML = "";
+        hitsBox.hidden = true;
+        if (idleBox) idleBox.hidden = false;
         return;
       }
+      if (idleBox) idleBox.hidden = true;
+      hitsBox.hidden = false;
       const items = suggestionsFor(q);
       hitsBox.innerHTML = items.length
         ? items.map((item) => `
-            <a class="search-suggest" href="/finds/?q=${encodeURIComponent(item.text)}">
+            <a class="search-suggest" href="${KF.findsPath()}?q=${encodeURIComponent(item.text)}">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
               </svg>
               <span>${markQuery(item.text, q)}</span>
             </a>
           `).join("")
-        : `<p>No matches.</p>`;
+        : `<p class="search-empty">No matches for “${q.replace(/[&<>"]/g, "")}”.</p>`;
     }
 
     function goSearch(value) {
       const q = (value != null ? value : searchInput.value).trim();
       if (!q) return;
       KF.track("search", { search_term: q });
-      location.href = "/finds/?q=" + encodeURIComponent(q);
+      location.href = KF.findsPath() + "?q=" + encodeURIComponent(q);
     }
 
     searchInput.addEventListener("input", () => {
       renderHits(searchInput.value.trim());
     });
     searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeAll();
+        return;
+      }
       const links = [...hitsBox.querySelectorAll(".search-suggest")];
       if (e.key === "ArrowDown" && links.length) {
         e.preventDefault();
@@ -304,6 +359,10 @@
         }
         goSearch();
       }
+    });
+
+    document.querySelectorAll("[data-close-search]").forEach((el) => {
+      el.addEventListener("click", closeAll);
     });
 
     document.addEventListener("click", (e) => {
