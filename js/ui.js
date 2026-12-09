@@ -11,18 +11,18 @@
   function header() {
     return `
       <div class="site-notice" role="note">
-        <div class="wrap">Independent Kakobuy Spreadsheet — verify each listing on Kakobuy before you order. We do not process payments or ship parcels.</div>
+        <div class="wrap">${KF.site.notice}</div>
       </div>
       <header class="site-header">
         <div class="wrap header-row">
           <button class="menu-btn" data-open="nav" aria-label="Menu">☰</button>
           <a class="brand" href="${KF.href("/")}">
             <span class="brand-mark">
-              <img src="${KF.asset("img/logo-k.png")}" alt="Kakobuy Spreadsheet" />
+              <img src="${KF.asset("img/logo-k.png")}" alt="${KF.site.brandName}" />
             </span>
             <span class="brand-copy">
-              <strong>kakobuy <span>spreadsheet</span></strong>
-              <small>www.kakobuyqcsheets.com</small>
+              <strong>${KF.site.brandStrong} <span>${KF.site.brandAccent}</span></strong>
+              <small>${KF.site.displayHost}</small>
             </span>
           </a>
           <nav class="nav">
@@ -101,8 +101,8 @@
         <div class="wrap">
           <div class="footer-grid">
             <div class="footer-col">
-              <a class="footer-brand" href="${KF.href("/")}">Kakobuy Spreadsheet</a>
-              <p>Independent Kakobuy Spreadsheet with QC photos and listing links. We do not process orders or payments. Not officially affiliated with Kakobuy.</p>
+              <a class="footer-brand" href="${KF.href("/")}">${KF.site.brandName}</a>
+              <p>${KF.site.footerBlurb}</p>
             </div>
             <div class="footer-col">
               <h3>Products</h3>
@@ -147,7 +147,7 @@
   function productCard(p) {
     return `
       <a class="product-card" href="${KF.itemPath(p)}" data-id="${p.id}">
-        <div class="thumb"><img src="${KF.asset(p.image)}" alt="${p.title}" loading="lazy" decoding="async" /></div>
+        <div class="thumb"><img src="${KF.asset(p.image)}" alt="${p.title}" loading="lazy" decoding="async" onerror="window.KF&&KF.imgError&&KF.imgError(this)" /></div>
         <h3>${p.title}</h3>
         ${stars(p.rating)}
         <b>${KF.money(p.price)}</b>

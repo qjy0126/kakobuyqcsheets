@@ -87,7 +87,7 @@
       {}
     ).label || brandName || (q ? `Search: ${params.get("q")}` : "Shop all");
     if (!document.querySelector(".catalog-intro h1")) {
-      document.title = `${title} — Kakobuy Spreadsheet 2026`;
+      document.title = `${title} — ${KF.site.titleSuffix}`;
     }
     const total = list.length;
     const pages = Math.max(1, Math.ceil(total / pageSize));
@@ -226,7 +226,7 @@
     const gallery = [local];
     let photo = 0;
 
-    document.title = `${item.title} — Kakobuy Spreadsheet 2026`;
+    document.title = `${item.title} — ${KF.site.titleSuffix}`;
     $("#item-title").textContent = item.title;
     $("#item-price").textContent = KF.money(item.price);
     const trustTitle = $("#trust-title");
@@ -275,7 +275,7 @@
     function renderThumbs() {
       fill("thumbs", gallery.map((src, i) => `
         <button type="button" data-i="${i}" class="${i === photo ? "is-on" : ""}">
-          <img src="${src}" alt="">
+          <img src="${src}" alt="" onerror="window.KF&&KF.imgError&&KF.imgError(this)">
         </button>
       `).join(""));
       const hideArrows = gallery.length < 2;
@@ -302,12 +302,16 @@
     }
 
     $("#item-main").addEventListener("error", () => {
-      if ($("#item-main").getAttribute("src") !== local) {
-        $("#item-main").src = local;
-        resetZoom();
-      }
+      if (window.KF && KF.imgError) KF.imgError($("#item-main"));
     });
     renderThumbs();
+    if (window.KF && KF.imgError) {
+      document.querySelectorAll("#thumbs img, #item-main").forEach((img) => {
+        if (!img.getAttribute("onerror")) {
+          img.setAttribute("onerror", "window.KF&&KF.imgError&&KF.imgError(this)");
+        }
+      });
+    }
     $("#gal-prev").addEventListener("click", () => show(photo - 1));
     $("#gal-next").addEventListener("click", () => show(photo + 1));
     $("#thumbs").addEventListener("click", (e) => {
@@ -381,14 +385,14 @@
     const by = $("#guide-by");
     if (by) by.innerHTML = `<a href="/author.html?id=${author.slug}">by: ${author.name}</a>`;
     fill("guide-body", post.body.map((p) => `<p>${p}</p>`).join(""));
-    document.title = `${post.title} — Kakobuy Spreadsheet 2026`;
+    document.title = `${post.title} — ${KF.site.titleSuffix}`;
   }
 
   function renderAuthor() {
     const slug = params.get("id") || "kakospreadsheet";
     const author = KF.authors[slug] || KF.authors.kakospreadsheet;
     const posts = KF.posts.filter((p) => (p.author || "kakospreadsheet") === author.slug);
-    document.title = `${author.name} — Kakobuy Spreadsheet 2026`;
+    document.title = `${author.name} — ${KF.site.titleSuffix}`;
     $("#author-name").textContent = author.name;
     $("#author-bio").textContent = author.bio || author.byline || "";
     fill("post-grid", posts.map(postCard).join("") || "<p>No guides yet.</p>");
