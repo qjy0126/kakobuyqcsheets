@@ -160,7 +160,7 @@ def head(title: str, description: str, canonical: str, extra: str = "") -> str:
   <meta property="og:title" content="{escape(title)}" />
   <meta property="og:description" content="{escape(description)}" />
   <meta property="og:url" content="{escape(canonical)}" />
-  <meta property="og:image" content="{ORIGIN}/img/logo.png" />
+  <meta property="og:image" content="/img/logo.png" />
 {extra}{ASSETS}
 </head>
 """
@@ -215,12 +215,14 @@ def shop_page(title: str, description: str, canonical: str, h1: str, intro: str,
 def item_page(p: dict, related: list[dict]) -> str:
     slug = item_slug(p)
     path = f"/item/{slug}/"
-    canonical = abs_url(path)
+    canonical = path  # path-only so each host self-canonicalizes
     title = f'{p.get("title") or "Find"} — Kakobuy Spreadsheet'
     price = float(p.get("price") or 0)
     cat = str(p.get("category") or "")
     label = CAT_LABELS.get(cat, cat)
-    image = abs_url(asset(p.get("image") or "img/logo.png"))
+    image = asset(p.get("image") or "img/logo.png")
+    if image and not image.startswith("/"):
+        image = "/" + image.lstrip("/")
     desc = (
         f'{p.get("title")} on the Kakobuy Spreadsheet. {label} find from {p.get("source") or "Weidian"}, '
         f"listed at ${price:.2f}. Preview QC photos here, then open Kakobuy to order."
@@ -351,7 +353,7 @@ def main() -> None:
         shop_page(
             "All finds on Kakobuy Spreadsheet",
             f"Browse {len(finds)} Kakobuy Spreadsheet finds with USD prices, QC flags and direct Kakobuy links.",
-            abs_url("/finds/"),
+            "/finds/",
             "All Kakobuy Spreadsheet finds",
             "The full catalog in one grid — newest first, priced in USD, each card opening on Kakobuy.",
             finds,
@@ -367,7 +369,7 @@ def main() -> None:
             shop_page(
                 f"{label} on Kakobuy Spreadsheet",
                 f"Browse {len(items)} {label.lower()} finds on the Kakobuy Spreadsheet — USD prices, QC flags, and Kakobuy links.",
-                abs_url(f"/{slug}/"),
+                f"/{slug}/",
                 f"{label} on Kakobuy Spreadsheet",
                 intro,
                 items,
@@ -388,7 +390,7 @@ def main() -> None:
         head(
             "Brands on Kakobuy Spreadsheet",
             "Browse Kakobuy Spreadsheet finds by brand: Nike, Jordan, Chrome Hearts and more.",
-            abs_url("/brands/"),
+            "/brands/",
         )
         + f"""<body data-page="brands">
   <main class="wrap catalog">
@@ -412,7 +414,7 @@ def main() -> None:
             shop_page(
                 f"{name} on Kakobuy Spreadsheet",
                 f"Browse {len(items)} {name} finds on the Kakobuy Spreadsheet with USD prices and Kakobuy links.",
-                abs_url(f"/brands/{bslug}/"),
+                f"/brands/{bslug}/",
                 f"{name} on Kakobuy Spreadsheet",
                 f"{name} listings from Weidian, Taobao and 1688. Preview photos here, then order on Kakobuy.",
                 items,
