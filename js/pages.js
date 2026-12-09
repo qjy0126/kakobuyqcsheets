@@ -34,6 +34,15 @@
     document.querySelectorAll("[data-fresh-month]").forEach((el) => {
       el.textContent = month;
     });
+    if (KF.site.titleSuffix) document.title = KF.site.titleSuffix;
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc && KF.site.description) desc.setAttribute("content", KF.site.description);
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle && KF.site.titleSuffix) ogTitle.setAttribute("content", KF.site.titleSuffix);
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc && KF.site.description) ogDesc.setAttribute("content", KF.site.description);
+    const ogSite = document.querySelector('meta[property="og:site_name"]');
+    if (ogSite && KF.site.brandName) ogSite.setAttribute("content", KF.site.brandName);
   }
 
   function pagerHtml(page, pages, cat, q, sort, qc) {
