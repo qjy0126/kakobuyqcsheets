@@ -44,6 +44,50 @@ KF.site = {
   sheetUrl: "https://docs.google.com/spreadsheets/d/1ouCVXknU6RYgA1bhcB0g3cPV3yr0a210C4q7IWd1DOc/edit?gid=1593055287#gid=1593055287",
 };
 
+(function applyHostSite() {
+  const profile =
+    (KF.resolveSiteProfile &&
+      KF.resolveSiteProfile(location.hostname, location.search)) || {
+      id: "apex",
+      brandName: "Kakobuy Spreadsheet",
+      brandStrong: "kakobuy",
+      brandAccent: "spreadsheet",
+      titleSuffix: "Kakobuy Spreadsheet 2026",
+      host: "kakobuyqcsheets.com",
+      displayHost: "www.kakobuyqcsheets.com",
+      notice:
+        "Independent Kakobuy Spreadsheet — verify each listing on Kakobuy before you order. We do not process payments or ship parcels.",
+      footerBlurb:
+        "Independent Kakobuy Spreadsheet with QC photos and listing links. We do not process orders or payments. Not officially affiliated with Kakobuy.",
+      description:
+        "Kakobuy Spreadsheet 2026：15,000+ Best Finds with QC Photos. Browse Taobao, Weidian, and 1688 finds, then open Kakobuy to check out.",
+      tagline: "QC photos & finds",
+      cssVars: { forest: "#fb2840", forest2: "#d91b33", lime: "#fb2840", bgTint: "251, 40, 64" },
+    };
+  const prev = KF.site;
+  KF.site = Object.assign({}, profile, {
+    sheetUrl: prev.sheetUrl,
+    get updated() {
+      return prev.updated;
+    },
+    get freshMonth() {
+      return prev.freshMonth;
+    },
+    name: profile.titleSuffix || profile.brandName,
+    domain: profile.host,
+    origin: "https://" + profile.host,
+    profileId: profile.id,
+  });
+  if (KF.applySiteTheme) KF.applySiteTheme(profile);
+  if (KF.rewriteHostSeo) {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", KF.rewriteHostSeo);
+    } else {
+      KF.rewriteHostSeo();
+    }
+  }
+})();
+
 KF.asset = (path) => {
   const s = String(path || "");
   if (!s || /^https?:\/\//i.test(s)) return s;
