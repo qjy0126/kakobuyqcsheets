@@ -1,8 +1,27 @@
 const MEDIA_ORIGIN = "https://media.kakobuyqcsheets.com";
+const APEX_HOST_RE = /https?:\/\/(?:www\.)?kakobuyqcsheets\.com/gi;
+
+function isSitemapPath(pathname) {
+  return (
+    pathname === "/sitemap.xml" ||
+    pathname === "/sitemap-index.xml" ||
+    pathname === "/sitemap-pages.xml" ||
+    pathname.startsWith("/sitemaps/")
+  );
+}
+
+async function rewriteHostInTextResponse(res, origin) {
+  const text = await res.text();
+  const rewritten = text.replace(APEX_HOST_RE, origin);
+  const headers = new Headers(res.headers);
+  headers.set("Cache-Control", "public, max-age=300");
+  return new Response(rewritten, { status: res.status, headers });
+}
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
     if (url.pathname.startsWith("/img/products/")) {
       const file = url.pathname.slice("/img/products/".length);
       if (!file || file.includes("..")) {
@@ -18,6 +37,13 @@ export default {
       headers.set("Cache-Control", "public, max-age=86400, stale-while-revalidate=604800");
       return new Response(res.body, { status: res.status, headers });
     }
-    return env.ASSETS.fetch(request);
+
+    const assetRes = await env.ASSETS.fetch(request);
+
+    if (isSitemapPath(url.pathname) || url.pathname === "/robots.txt") {
+      return rewriteHostInTextResponse(assetRes, url.origin);
+    }
+
+    return assetRes;
   },
 };
