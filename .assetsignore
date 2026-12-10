@@ -3,10 +3,17 @@
 .gitignore
 .assetsignore
 wrangler.toml
+wrangler.media.toml
+worker.js
 scripts
+docs
 *.xlsx
 .~*
 *.py
 *.pyc
 __pycache__
 README.md
+analytics.md
+.DS_Store
+img/products
+img/products/**
