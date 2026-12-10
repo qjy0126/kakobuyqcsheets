@@ -10,12 +10,16 @@ function isSitemapPath(pathname) {
   );
 }
 
-async function rewriteHostInTextResponse(res, origin) {
+async function rewriteHostInTextResponse(res, origin, contentType) {
   const text = await res.text();
   const rewritten = text.replace(APEX_HOST_RE, origin);
   const headers = new Headers(res.headers);
+  // Body is already decoded; keep gzip/length headers and Google fails to parse.
+  headers.delete("content-encoding");
+  headers.delete("content-length");
+  headers.set("Content-Type", contentType);
   headers.set("Cache-Control", "public, max-age=300");
-  return new Response(rewritten, { status: res.status, headers });
+  return new Response(rewritten, { status: res.status, statusText: res.statusText, headers });
 }
 
 export default {
@@ -40,8 +44,11 @@ export default {
 
     const assetRes = await env.ASSETS.fetch(request);
 
-    if (isSitemapPath(url.pathname) || url.pathname === "/robots.txt") {
-      return rewriteHostInTextResponse(assetRes, url.origin);
+    if (isSitemapPath(url.pathname)) {
+      return rewriteHostInTextResponse(assetRes, url.origin, "application/xml; charset=utf-8");
+    }
+    if (url.pathname === "/robots.txt") {
+      return rewriteHostInTextResponse(assetRes, url.origin, "text/plain; charset=utf-8");
     }
 
     return assetRes;
